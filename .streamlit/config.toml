@@ -1,0 +1,9 @@
+[theme]
+primaryColor       = "#14B8A6"       # Teal lisible sur fond clair
+backgroundColor    = "#F7FAFC"       # Fond principal clair
+secondaryBackgroundColor = "#EEF3FB" # Surfaces secondaires
+textColor          = "#1E293B"       # Texte principal foncé
+font               = "sans serif"
+
+[client]
+toolbarMode = "minimal"
