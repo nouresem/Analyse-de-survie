@@ -26,7 +26,12 @@ def render_missing_data(df, time_col, event_col, missing_note, palette, interp_c
             return "background-color:#FEE2E2; color:#991B1B; font-weight:600"
         return ""
 
-    st.dataframe(miss_df.style.applymap(style_miss, subset=["% Manquants"]), use_container_width=True, hide_index=True)
+    styler = miss_df.style
+    if hasattr(styler, "map"):
+        styler = styler.map(style_miss, subset=["% Manquants"])
+    else:
+        styler = styler.applymap(style_miss, subset=["% Manquants"])
+    st.dataframe(styler, use_container_width=True, hide_index=True)
 
     st.subheader("Matrice d'absence (Missing Pattern)")
     miss_matrix = missing_heatmap_data(df)
@@ -60,7 +65,7 @@ def render_missing_data(df, time_col, event_col, missing_note, palette, interp_c
     with st.form("imputation_form"):
         for col in df.columns:
             if col in (time_col, event_col):
-                st.markdown(f"**{col}** : Suppression obligatoire (variable d'issue)")
+                st.markdown(f"**{col}** : Traitement appliqué selon la regle de la variable d'issue")
                 strategies[col] = "Supprimer les lignes"
                 continue
             n_miss = df[col].isna().sum()
